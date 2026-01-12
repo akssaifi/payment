@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Newsletter</title>
+</head>
+<body>
+    <input type="email" id="testEmail" placeholder="test@example.com">
+    <button onclick="testNewsletter()">Test</button>
+    
+    <script>
+    function testNewsletter() {
+        const email = document.getElementById('testEmail').value;
+        const formData = new FormData();
+        formData.append('email', email);
+        formData.append('action', 'newsletter_subscribe');
+        
+        fetch('process_newsletter.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(r => r.json())
+        .then(data => console.log(data))
+        .catch(err => console.error(err));
+    }
+    </script>
+</body>
+</html>

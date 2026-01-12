@@ -1,0 +1,33 @@
+PhonePe Webhook Configuration
+============================
+
+Webhook URL: https://prepwithdaljeet.com/phonepe_callback.php
+
+For PhonePe integration, you need to configure the webhook URL in your PhonePe dashboard to receive payment status updates.
+
+Webhook URL for this implementation:
+- Production: https://prepwithdaljeet.com/phonepe_callback.php
+- Testing: https://prepwithdaljeet.com/phonepe_callback.php
+
+The callback handler is located at:
+/workspace/phonepe_callback.php
+
+This script handles:
+1. Payment success notifications from PhonePe
+2. Payment failure notifications from PhonePe
+3. Sending email notifications to customer and admin (via email_config.php)
+4. Updating transaction status in the database
+5. Redirecting users to success/failure pages
+
+The webhook expects POST requests with JSON data from PhonePe containing:
+- code: Status code (PAYMENT_SUCCESS, PAYMENT_ERROR, etc.)
+- data: Transaction details including merchantTransactionId and transactionId
+
+Email Configuration:
+- Uses dedicated email_config.php file
+- Sends confirmation email to customer with order details
+- Sends notification email to admin
+- Uses professional black and gold themed templates
+
+For testing, you can also use the mock success feature:
+- https://prepwithdaljeet.com/phonepe_callback.php?mock_success=true&order_id=ORDER_ID

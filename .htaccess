@@ -1,0 +1,15 @@
+# .htaccess file
+php_flag display_errors on
+php_value error_reporting E_ALL
+
+# Prevent directory listing
+Options -Indexes
+
+# Session configuration
+php_value session.cookie_httponly 1
+php_value session.use_only_cookies 1
+php_value session.cookie_samesite Lax
+
+# Error pages
+ErrorDocument 500 /error500.html
+ErrorDocument 404 /error404.html
